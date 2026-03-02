@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎀 happy birthday louisa emily 🎀</title>
+    <!-- google fonts + font awesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at 30% 30%, #ffe4ec, #ffb6c1);
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .floating-shape {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            background: rgba(255, 240, 245, 0.3);
+            border-radius: 50%;
+            filter: blur(40px);
+            z-index: 0;
+        }
+        .shape1 { top: 5%; left: 5%; background: #ffc0cb; }
+        .shape2 { bottom: 10%; right: 5%; width: 200px; height: 200px; background: #f8c8dc; }
+        .shape3 { top: 20%; right: 15%; width: 120px; height: 120px; background: #ffe4e1; }
+
+        .card {
+            position: relative;
+            z-index: 10;
+            max-width: 700px;
+            width: 100%;
+            background: rgba(255, 250, 250, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 50px 20px 50px 20px;
+            box-shadow: 0 25px 40px rgba(245, 150, 180, 0.3), 0 0 0 2px #fff8fa inset;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            border: 2px solid #ffd9e6;
+            transition: all 0.3s ease;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.2rem;
+            font-weight: 700;
+            color: #b3405c;
+            text-shadow: 3px 3px 0 #ffd9e6, 0 0 10px #ffb3c6;
+            margin-bottom: 0.25rem;
+            line-height: 1.2;
+            letter-spacing: 2px;
+        }
+
+        .subhead {
+            font-size: 1.2rem;
+            font-weight: 300;
+            color: #9e4a63;
+            background: #ffeef2;
+            display: inline-block;
+            padding: 0.4rem 1.8rem;
+            border-radius: 40px;
+            margin-bottom: 2rem;
+            border: 1px dashed #ffa5b9;
+            box-shadow: 0 5px 10px #fcc9d7;
+        }
+
+        .subhead i {
+            margin: 0 5px;
+            color: #f2849e;
+        }
+
+        /* GAME SECTION */
+        .game-box {
+            background: #fff9fb;
+            border-radius: 60px 20px 60px 20px;
+            padding: 2rem 1.5rem;
+            margin: 1.5rem 0;
+            border: 3px dotted #ffb8c9;
+            box-shadow: 0 15px 20px #ffd2dc;
+        }
+
+        .game-instruction {
+            font-size: 1.5rem;
+            font-family: 'Dancing Script', cursive;
+            color: #a64d79;
+            margin-bottom: 1rem;
+        }
+
+        .counter {
+            background: #ffd9e4;
+            padding: 0.5rem 1.5rem;
+            border-radius: 40px;
+            display: inline-block;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #9e3e5c;
+            margin-bottom: 1.5rem;
+            border: 2px solid #ffa7bc;
+        }
+
+        .play-area {
+            position: relative;
+            width: 100%;
+            height: 220px;
+            background: #ffeef4;
+            border-radius: 40px;
+            border: 3px dashed #ffb2c0;
+            box-shadow: inset 0 0 20px #ffdae5;
+            margin-bottom: 1rem;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .target-number {
+            position: absolute;
+            width: 70px;
+            height: 70px;
+            background: #ff98af;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: white;
+            text-shadow: 2px 2px 0 #b34e6b;
+            box-shadow: 0 10px 0 #b34e6b, 0 10px 20px rgba(0,0,0,0.1);
+            transition: all 0.1s ease;
+            cursor: pointer;
+            user-select: none;
+            top: 20px;
+            left: 20px;
+        }
+
+        .target-number:active {
+            transform: translateY(5px);
+            box-shadow: 0 5px 0 #b34e6b, 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .game-feedback {
+            min-height: 2.5rem;
+            font-size: 1.2rem;
+            color: #b5486b;
+        }
+
+        /* SURPRISE SECTION */
+        .surprise-container {
+            display: none;
+            margin-top: 2rem;
+            padding: 1.8rem 1.5rem;
+            background: #fff0f5dd;
+            border-radius: 80px 20px 80px 20px;
+            border: 5px double #ff98b5;
+            box-shadow: 0 15px 30px #ffb6c1;
+            animation: softGlow 2s infinite alternate;
+        }
+
+        @keyframes softGlow {
+            from { box-shadow: 0 10px 25px #ffb6c1; }
+            to { box-shadow: 0 20px 45px #ff90aa; }
+        }
+
+        .surprise-message {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.7rem;
+            color: #aa4e6c;
+            margin-bottom: 0.5rem;
+            line-height: 1.3;
+        }
+
+        .ethan-letter {
+            background: #ffffffdd;
+            padding: 1.8rem 1.5rem;
+            border-radius: 40px;
+            text-align: left;
+            font-size: 1.1rem;
+            color: #6b3e4f;
+            border: 2px solid #ffb7c5;
+            box-shadow: 0 5px 15px #fbb0c0;
+            max-height: 400px;
+            overflow-y: auto;
+            margin: 1.5rem 0;
+            line-height: 1.6;
+            white-space: pre-line;
+        }
+
+        .ethan-letter i {
+            color: #f28aa8;
+        }
+
+        .btn-confetti {
+            background: #f7b5c7;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #4f2d38;
+            margin-top: 0.5rem;
+            cursor: pointer;
+            transition: 0.2s;
+            border: 2px solid white;
+        }
+
+        .btn-confetti:hover {
+            background: #ffa7bc;
+            transform: scale(1.05);
+        }
+
+        /* music control */
+        .music-control {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            background: #ffc0cbcc;
+            backdrop-filter: blur(4px);
+            border-radius: 50px;
+            padding: 8px 15px;
+            border: 2px solid white;
+            color: #a13e5a;
+            font-size: 1.2rem;
+            cursor: pointer;
+            z-index: 20;
+            transition: 0.2s;
+        }
+        .music-control:hover {
+            background: #ffa7bc;
+            color: white;
+        }
+
+        /* confetti */
+        .confetti {
+            position: fixed;
+            top: -10px;
+            z-index: 9999;
+            pointer-events: none;
+            width: 10px;
+            height: 10px;
+            opacity: 0.8;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(360deg);
+            }
+        }
+
+        .footer-note {
+            margin-top: 2rem;
+            font-size: 0.9rem;
+            color: #b85673;
+            opacity: 0.8;
+        }
+
+        .footer-note i {
+            color: #f0628c;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        @media (max-width: 450px) {
+            h1 { font-size: 2.4rem; }
+            .play-area { height: 180px; }
+            .target-number { width: 55px; height: 55px; font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- floating shapes -->
+    <div class="floating-shape shape1"></div>
+    <div class="floating-shape shape2"></div>
+    <div class="floating-shape shape3"></div>
+
+    <!-- music control -->
+    <div class="music-control" id="musicToggle">
+        <i class="fas fa-volume-mute" id="musicIcon"></i> <span id="musicText">muted</span>
+    </div>
+
+    <main class="card">
+        <div style="font-size: 2rem; color: #f58a9f; margin-bottom: 0.2rem;">
+            <i class="fas fa-balloon"></i> <i class="fas fa-gift"></i> <i class="fas fa-cake-candles"></i>
+        </div>
+
+        <h1>happy birthday</h1>
+        <h1 style="font-size: 2.8rem; margin-top: -10px;">Louisa Emily</h1>
+        <div class="subhead">
+            <i class="fas fa-star"></i> Birthday girl, Loui. <i class="fas fa-star"></i>
+        </div>
+
+        <!-- GAME SECTION -->
+        <div id="gameSection">
+            <div class="game-box">
+                <div class="game-instruction">
+                    🎯 catch the number 2! 🎯
+                </div>
+                <div class="counter" id="clickCounter">clicks left: 5</div>
+                <div class="play-area" id="playArea">
+                    <div class="target-number" id="targetNumber">2</div>
+                </div>
+                <div class="game-feedback" id="gameFeedback">
+                    click the moving 2 five times ✨
+                </div>
+            </div>
+        </div>
+
+        <!-- SURPRISE SECTION -->
+        <div id="surpriseSection" class="surprise-container">
+            <i class="fas fa-heart" style="color:#ff8da1; font-size: 3rem;"></i>
+            <div class="surprise-message">
+                ✨ SURPRISE! ✨
+            </div>
+            <!-- surat dari Ethan -->
+            <div class="ethan-letter">
+                <i class="fas fa-feather-alt" style="float:left; margin-right:10px;"></i>
+                Happy Birthday, Louisa.<br><br>
+                No matter how much time passes or how life changes, I still find myself wishing the very best for you. You are such an important person in my life, and the memories we shared remain meaningful to me.<br><br>
+                Today, I hope you are surrounded by smiles, laughter, and the kind of love that makes your heart feel at peace. I hope you feel loved by your family, friends, your co workers, and everyone you love. You deserve happiness. So much happiness. Always.<br><br>
+                May this new year of your life bring you growth, achivements, beautiful surprises, joy, so much laughter, and dreams that slowly unfold exactly the way you’ve hoped. And ofcourse, I hope your day is filled with sweetness, happiness, kindness, celebration, and more cake than you can finish (I'll send you one? Only if you say yes)<br><br>
+                Thank you for the memories, the lessons, and the moments that helped shape who I am today. I will always be rooting for you from afar.<br><br>
+                Take care, and happy birthday.<br>
+                — Ethan <i class="fas fa-heart" style="color:#f598b2;"></i>
+            </div>
+            <div style="font-size: 2rem; margin: 10px 0;">
+                🎂🎈🎁🎉🧁
+            </div>
+            <button class="btn-confetti" id="moreConfettiBtn"><i class="fas fa-sparkles"></i> Happy birthday!</button>
+        </div>
+
+        <div class="footer-note">
+            <i class="fas fa-ribbon"></i> I wish you all the best, Lou. <i class="fas fa-ribbon"></i>
+        </div>
+    </main>
+
+    <!-- audio dengan multiple sources untuk kompatibilitas + preload -->
+    <audio id="bgMusic" loop preload="auto" muted>
+        <!-- Sumber utama dari jukehost (mp3) -->
+        <source src="https://audio.jukehost.co.uk/aL4NPeZIbR4nJ8KdO17SuSAoVXKtTdsd" type="audio/mpeg">
+        <!-- Sumber cadangan dari SoundHelix (mp3) sebagai fallback -->
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+        <!-- Sumber cadangan lainnya -->
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <script>
+        (function() {
+            // ========== GAME LOGIC ==========
+            const gameSection = document.getElementById('gameSection');
+            const surpriseSection = document.getElementById('surpriseSection');
+            const target = document.getElementById('targetNumber');
+            const playArea = document.getElementById('playArea');
+            const clickCounterSpan = document.getElementById('clickCounter');
+            const gameFeedback = document.getElementById('gameFeedback');
+
+            let clicksLeft = 5;
+            let gameWon = false;
+
+            function moveTarget() {
+                const areaRect = playArea.getBoundingClientRect();
+                const targetWidth = target.offsetWidth;
+                const targetHeight = target.offsetHeight;
+                const maxLeft = areaRect.width - targetWidth;
+                const maxTop = areaRect.height - targetHeight;
+
+                if (maxLeft <= 0 || maxTop <= 0) return;
+
+                const randomLeft = Math.floor(Math.random() * maxLeft);
+                const randomTop = Math.floor(Math.random() * maxTop);
+
+                target.style.left = randomLeft + 'px';
+                target.style.top = randomTop + 'px';
+            }
+
+            target.addEventListener('click', function(e) {
+                e.stopPropagation();
+                if (gameWon) return;
+
+                clicksLeft--;
+                clickCounterSpan.innerText = `clicks left: ${clicksLeft}`;
+
+                if (clicksLeft > 0) {
+                    gameFeedback.innerHTML = '🎉 yes! keep going!';
+                    moveTarget();
+                } else if (clicksLeft === 0) {
+                    gameWon = true;
+                    gameFeedback.innerHTML = '✨ you did it! surprise is coming...';
+                    gameSection.classList.add('hidden');
+                    surpriseSection.style.display = 'block';
+                    startConfetti(150);
+                    document.querySelector('.card').style.transform = 'scale(1.01)';
+                    setTimeout(() => {
+                        document.querySelector('.card').style.transform = 'scale(1)';
+                    }, 200);
+                }
+            });
+
+            playArea.addEventListener('click', function(e) {
+                if (gameWon) return;
+                if (!e.target.classList.contains('target-number')) {
+                    gameFeedback.innerHTML = '🙈 almost! click the number 2! (Its your birthday date)';
+                }
+            });
+
+            let moveInterval = setInterval(function() {
+                if (!gameWon && gameSection && !gameSection.classList.contains('hidden')) {
+                    moveTarget();
+                }
+            }, 800);
+
+            moveTarget();
+
+            // ========== MUSIC HANDLING (PERBAIKAN) ==========
+            const audio = document.getElementById('bgMusic');
+            const musicToggle = document.getElementById('musicToggle');
+            const musicIcon = document.getElementById('musicIcon');
+            const musicText = document.getElementById('musicText');
+
+            let isMuted = true; // autoplay muted (tapi autoplay tidak dipasang, kita akan play manual setelah interaksi)
+
+            // Fungsi untuk memulai audio (unmute dan play)
+            function playMusic() {
+                if (isMuted) {
+                    audio.muted = false;
+                    isMuted = false;
+                    musicIcon.className = 'fas fa-volume-up';
+                    musicText.innerText = 'unmuted';
+                }
+                // Pastikan play berjalan
+                audio.play().catch(e => {
+                    console.log('Playback gagal, mungkin butuh interaksi lagi:', e);
+                    // Jika gagal, kita coba lagi dengan interaksi berikutnya
+                });
+            }
+
+            // Fungsi untuk mute/unmute manual
+            function toggleMute() {
+                if (isMuted) {
+                    audio.muted = false;
+                    isMuted = false;
+                    musicIcon.className = 'fas fa-volume-up';
+                    musicText.innerText = 'unmuted';
+                    audio.play().catch(e => console.log('play gagal', e));
+                } else {
+                    audio.muted = true;
+                    isMuted = true;
+                    musicIcon.className = 'fas fa-volume-mute';
+                    musicText.innerText = 'muted';
+                    // Tidak perlu pause, cukup mute
+                }
+            }
+
+            // Event listener untuk interaksi pertama (klik di mana saja)
+            const firstInteraction = function() {
+                playMusic();
+                document.removeEventListener('click', firstInteraction);
+                document.removeEventListener('touchstart', firstInteraction);
+                target.removeEventListener('click', firstInteraction); // hapus juga dari target
+            };
+
+            document.addEventListener('click', firstInteraction, { once: true });
+            document.addEventListener('touchstart', firstInteraction, { once: true });
+            // Jaga-jaga jika klik pertama di target, kita juga sudah daftarkan di atas
+
+            // Toggle manual
+            musicToggle.addEventListener('click', function(e) {
+                e.stopPropagation();
+                toggleMute();
+            });
+
+            // Jika audio gagal dimuat, setidaknya kita punya fallback
+            audio.addEventListener('error', function() {
+                console.warn('Gagal memuat audio, menggunakan fallback atau abaikan');
+                // Mungkin tampilkan pesan kecil, tapi tidak mengganggu
+            });
+
+            // Preload audio
+            audio.load();
+
+            // ========== CONFETTI ==========
+            function startConfetti(amount = 80) {
+                const colors = ['#FFC0CB', '#FFB6C1', '#FFA5B9', '#FAA0C1', '#F9A7B0', '#FFB3BA', '#FFD1DC', '#FBCCE7', '#F2A0B5', '#E6A8D7'];
+                for (let i = 0; i < amount; i++) {
+                    createConfettiPiece(colors);
+                }
+            }
+
+            function createConfettiPiece(colors) {
+                const confetti = document.createElement('div');
+                confetti.classList.add('confetti');
+
+                const size = Math.floor(Math.random() * 12) + 6;
+                const left = Math.random() * 100;
+                const duration = Math.random() * 2 + 2;
+                const delay = Math.random() * 1;
+                const rotate = Math.random() * 360;
+                const bgColor = colors[Math.floor(Math.random() * colors.length)];
+                const isCircle = Math.random() > 0.5;
+
+                confetti.style.left = left + 'vw';
+                confetti.style.width = size + 'px';
+                confetti.style.height = size + 'px';
+                confetti.style.background = bgColor;
+                confetti.style.borderRadius = isCircle ? '50%' : '2px';
+                confetti.style.transform = `rotate(${rotate}deg)`;
+                confetti.style.animation = `fall ${duration}s linear ${delay}s forwards`;
+                confetti.style.boxShadow = '0 0 5px rgba(0,0,0,0.05)';
+
+                confetti.addEventListener('animationend', function() {
+                    if (confetti.parentNode) confetti.remove();
+                });
+
+                document.body.appendChild(confetti);
+            }
+
+            document.getElementById('moreConfettiBtn').addEventListener('click', function() {
+                startConfetti(100);
+            });
+
+            document.querySelector('.footer-note').addEventListener('click', function() {
+                startConfetti(30);
+            });
+        })();
+    </script>
+
+    <!-- catatan: musik akan mulai setelah interaksi pertama (klik/tap) -->
+</body>
+</html>
